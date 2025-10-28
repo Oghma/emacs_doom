@@ -4,8 +4,8 @@
 (load! "+ui")
 (load! "+bindings")
 (load! "+org")
-(load! "+completion.el")
-(load! "+git.el")
+(load! "+completion")
+(load! "+git")
 (load! "+lsp")
 
 ;; Temporary fix for solidity prettier

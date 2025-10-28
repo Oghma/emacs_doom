@@ -4,3 +4,10 @@
   (setq corfu-auto t
         corfu-auto-delay 0
         corfu-auto-prefix 1))
+
+;; Consult-dir for better directory navigation
+(use-package! consult-dir
+  :bind (("C-x C-d" . consult-dir)
+         :map vertico-map
+         ("C-x C-d" . consult-dir)
+         ("C-x C-j" . consult-dir-jump-file)))

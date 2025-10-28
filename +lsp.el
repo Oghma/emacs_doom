@@ -1,10 +1,19 @@
 ;;; +lsp.el -*- lexical-binding: t; -*-
 
-;; DAP / LSP related tweaks consolidated here
+;; LSP Performance tuning
+(after! lsp-mode
+  (setq lsp-idle-delay 0.5
+        lsp-log-io nil
+        lsp-enable-file-watchers nil
+        lsp-headerline-breadcrumb-enable t
+        lsp-signature-auto-activate nil))  ; or '(:on-trigger-char t) if you prefer
 
-(after! dap-mode
-  (require 'dap-codelldb)
-  (dap-codelldb-setup)
-  (setq lsp-rust-analyzer-debug-lens-extra-dap-args '(:type "codelldb")))
+;; Python LSP settings
+(after! lsp-pyright
+  (setq lsp-pyright-multi-root nil))
 
-
+;; Rust LSP settings
+(after! lsp-rust
+  (setq lsp-rust-analyzer-server-display-inlay-hints t
+        lsp-rust-analyzer-display-chaining-hints t
+        lsp-rust-analyzer-display-parameter-hints t))
