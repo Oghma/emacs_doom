@@ -86,7 +86,9 @@
    "p" #'org-priority
    "e" #'org-set-effort
    "d" #'org-deadline
-   "s" #'org-schedule)
+   "s" #'org-schedule
+   "D" #'my/move-current-done-to-done-section
+   "M-d" #'my/move-done-to-done-section)
 
  ;; Quick navigation
  (:prefix "C-c n"

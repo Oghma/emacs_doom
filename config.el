@@ -1,5 +1,6 @@
 ;;; config.el --- description -*- lexical-binding: t; -*-
 
+(load! "autoload/billing")
 (load! "+mac")
 (load! "+ui")
 (load! "+bindings")
