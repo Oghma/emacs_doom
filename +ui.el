@@ -1,20 +1,25 @@
 ;;; +ui.el -*- lexical-binding: t; -*-
 
-;; Remove the request from killing emacs
-(setq confirm-kill-emacs nil)
+(defvar my/confirm-kill-emacs-behavior #'yes-or-no-p
+  "Behavior for `confirm-kill-emacs'.
+Set to nil to disable confirmations.")
 
-(add-to-list 'default-frame-alist '(ns-transparent-titlebar . t))
-(add-to-list 'default-frame-alist '(ns-appearance . dark))
+(setq confirm-kill-emacs my/confirm-kill-emacs-behavior)
 
-;; Line numbers
-(setq display-line-numbers-type t)  ; absolute line numbers
+(when (featurep :system 'macos)
+  (add-to-list 'default-frame-alist '(ns-transparent-titlebar . t))
+  (add-to-list 'default-frame-alist '(ns-appearance . dark)))
 
-;; Column indicator
+(setq display-line-numbers-type t)
+
 (setq-default fill-column 100)
 (add-hook 'prog-mode-hook #'display-fill-column-indicator-mode)
 
-;; Winner mode for window management (undo/redo window configurations)
 (winner-mode 1)
 
 (after! lsp-ui
   (setq lsp-ui-sideline-show-diagnostics t))
+
+(if (display-graphic-p)
+    (setq doom-theme 'doom-one)
+  (setq doom-theme 'doom-gruvbox))

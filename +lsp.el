@@ -4,9 +4,14 @@
 (after! lsp-mode
   (setq lsp-idle-delay 0.5
         lsp-log-io nil
-        lsp-enable-file-watchers nil
+        lsp-enable-file-watchers t
         lsp-headerline-breadcrumb-enable t
-        lsp-signature-auto-activate nil))  ; or '(:on-trigger-char t) if you prefer
+        lsp-signature-auto-activate nil))
+
+(defun my/lsp-disable-file-watchers-locally ()
+  "Disable LSP file watchers for the current buffer.
+Useful in `.dir-locals.el' for very large repositories."
+  (setq-local lsp-enable-file-watchers nil))
 
 ;; Python LSP settings
 (after! lsp-pyright
