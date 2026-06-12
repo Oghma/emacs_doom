@@ -1,79 +1,79 @@
 ;;; +bindings.el -*- lexical-binding: t; -*-
 
 (map!
- "C-x b"       #'persp-switch-to-buffer
- "C-x C-b"     #'switch-to-buffer
- "C-x B"       #'ibuffer-list-buffers
+ :desc "Persp buffer"    "C-x b"       #'persp-switch-to-buffer
+ :desc "Switch buffer"   "C-x C-b"     #'switch-to-buffer
+ :desc "IBuffer"         "C-x B"       #'ibuffer-list-buffers
 
  (:when (modulep! :completion vertico)
-   "C-s"         #'consult-line
-   "C-r"         #'vertico-repeat)
+   :desc "Search line"   "C-s"         #'consult-line
+   :desc "Repeat search" "C-r"         #'vertico-repeat)
 
- "C-z"   #'undo-fu-only-undo
- "C-S-z" #'undo-fu-only-redo
+ :desc "Undo"            "C-z"   #'undo-fu-only-undo
+ :desc "Redo"            "C-S-z" #'undo-fu-only-redo
 
- "C-x g"   #'magit-status
- "C-x v t" #'git-timemachine
+ :desc "Magit status"    "C-x g"   #'magit-status
+ :desc "Time machine"    "C-x v t" #'git-timemachine
 
- "C-c <left>"  #'winner-undo
- "C-c <right>" #'winner-redo
+ :desc "Winner undo"     "C-c <left>"  #'winner-undo
+ :desc "Winner redo"     "C-c <right>" #'winner-redo
 
- (:prefix "C-c p"
-   "f" #'project-find-file
-   "p" #'project-switch-project
-   "b" #'project-switch-to-buffer
-   "d" #'project-dired
-   "s" #'consult-ripgrep)
+ (:prefix ("C-c p" . "project")
+  :desc "Find file"      "f" #'project-find-file
+  :desc "Switch project"  "p" #'project-switch-project
+  :desc "Switch buffer"   "b" #'project-switch-to-buffer
+  :desc "Dired"           "d" #'project-dired
+  :desc "Ripgrep"         "s" #'consult-ripgrep)
 
- "C-`" #'+vterm/toggle
+ :desc "Toggle ghostel"  "C-`" #'ghostel-other
 
- "<f8>"  #'=calendar
+ :desc "Calendar"        "<f8>"  #'=calendar
 
- (:prefix "C-c c"
-  "c" #'org-capture
-  "t" #'my/org-capture-work-todo
-  "n" #'my/org-capture-work-next
-  "s" #'my/org-capture-work-start
-  "w" #'my/org-capture-work-waiting
-  "p" #'my/org-capture-personal-todo
-  "P" #'my/org-capture-personal-start
-  "C" #'my/org-capture-call
-  "m" #'my/org-capture-meeting
-  "j" #'my/org-capture-journal
-  "D" #'my/org-capture-daily-standup
-  "N" #'my/org-capture-note
-  "i" #'org-clock-in
-  "o" #'org-clock-out
-  "r" #'org-clock-report
-  "d" #'org-clock-display)
+ (:prefix ("C-c c" . "capture")
+  :desc "Capture"         "c" #'org-capture
+  :desc "Work TODO"       "t" (cmd!! #'org-capture nil "wt")
+  :desc "Work Next"       "n" (cmd!! #'org-capture nil "wn")
+  :desc "Work Start"      "s" (cmd!! #'org-capture nil "ws")
+  :desc "Work Waiting"    "w" (cmd!! #'org-capture nil "ww")
+  :desc "Personal TODO"   "p" (cmd!! #'org-capture nil "pt")
+  :desc "Personal Start"  "P" (cmd!! #'org-capture nil "ps")
+  :desc "Call"            "C" (cmd!! #'org-capture nil "C")
+  :desc "Meeting"         "m" (cmd!! #'org-capture nil "m")
+  :desc "Journal"         "j" (cmd!! #'org-capture nil "j")
+  :desc "Daily Standup"   "D" (cmd!! #'org-capture nil "D")
+  :desc "Note"            "N" (cmd!! #'org-capture nil "N")
+  :desc "Clock in"        "i" #'org-clock-in
+  :desc "Clock out"       "o" #'org-clock-out
+  :desc "Clock report"    "r" #'org-clock-report
+  :desc "Clock display"   "d" #'org-clock-display)
 
- (:prefix "C-c a"
-  "a" #'org-agenda
-  "d" #'my/org-agenda-daily-focus
-  "w" #'my/org-agenda-weekly-planning
-  "p" #'my/org-agenda-project-dashboard
-  "r" #'my/org-agenda-review-queue
-  "s" #'my/org-agenda-stellar-projects
-  "z" #'my/org-agenda-research-work)
+ (:prefix ("C-c a" . "agenda")
+  :desc "Agenda"          "a" #'org-agenda
+  :desc "Daily focus"     "d" (cmd!! #'org-agenda nil "d")
+  :desc "Weekly plan"     "w" (cmd!! #'org-agenda nil "w")
+  :desc "Projects"        "p" (cmd!! #'org-agenda nil "p")
+  :desc "Review"          "r" (cmd!! #'org-agenda nil "r")
+  :desc "Stellar"         "s" (cmd!! #'org-agenda nil "s")
+  :desc "Research"        "z" (cmd!! #'org-agenda nil "z"))
 
- (:prefix "C-c t"
-  "t" #'org-todo
-  "p" #'org-priority
-  "e" #'org-set-effort
-  "d" #'org-deadline
-  "s" #'org-schedule
-  "D" #'my/move-current-done-to-done-section
-  "M-d" #'my/move-done-to-done-section)
+ (:prefix ("C-c t" . "task")
+  :desc "Set TODO"        "t" #'org-todo
+  :desc "Set priority"    "p" #'org-priority
+  :desc "Set effort"      "e" #'org-set-effort
+  :desc "Set deadline"    "d" #'org-deadline
+  :desc "Schedule"        "s" #'org-schedule
+  :desc "Move done"       "D" #'my/move-current-done-to-done-section
+  :desc "Move all done"   "M-d" #'my/move-done-to-done-section)
 
- (:prefix "C-c n"
-  "n" #'org-next-visible-heading
-  "p" #'org-previous-visible-heading
-  "u" #'outline-up-heading
-  "f" #'outline-forward-same-level
-  "b" #'outline-backward-same-level)
+ (:prefix ("C-c n" . "navigate")
+  :desc "Next heading"    "n" #'org-next-visible-heading
+  :desc "Prev heading"    "p" #'org-previous-visible-heading
+  :desc "Up heading"      "u" #'outline-up-heading
+  :desc "Forward level"   "f" #'outline-forward-same-level
+  :desc "Backward level"  "b" #'outline-backward-same-level)
 
- (:prefix "C-c f"
-  "a" #'org-agenda
-  "t" #'org-todo-list
-  "r" #'org-refile
-  "A" #'org-archive-subtree))
+ (:prefix ("C-c f" . "file/org")
+  :desc "Agenda"          "a" #'org-agenda
+  :desc "TODO list"       "t" #'org-todo-list
+  :desc "Refile"          "r" #'org-refile
+  :desc "Archive"         "A" #'org-archive-subtree))

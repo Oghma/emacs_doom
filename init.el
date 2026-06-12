@@ -40,7 +40,7 @@
        :ui
        ;;deft              ; notational velocity for Emacs
        doom                ; what makes DOOM look the way it does
-       doom-dashboard      ; a nifty splash screen for Emacs
+       dashboard           ; a nifty splash screen for Emacs
        ;;doom-quit         ; DOOM quit-message prompts when you quit Emacs
        (emoji              ; 🙂
         +unicode
@@ -81,7 +81,7 @@
        ;;parinfer          ; turn lisp into python, sort of
        rotate-text         ; cycle region at point between text candidates
        snippets            ; my elves. They type so I don't have to
-       (whitespace.        ; a butler for your whitespace
+       (whitespace         ; a butler for your whitespace
         +guess
         +trim)
        ;;word-wrap         ; soft wrapping with language-aware indent
@@ -100,7 +100,7 @@
        ;;eshell            ; the elisp shell that works everywhere
        ;;shell             ; simple shell REPL for Emacs
        ;;term              ; basic terminal emulator for Emacs
-       vterm               ; the best terminal emulation in Emacs
+       ;;vterm             ; the best terminal emulation in Emacs
 
        :checkers
        syntax              ; tasing you for every semicolon you forget
@@ -184,7 +184,8 @@
        ;;lua               ; one-based indices? one-based indices
        (markdown           ; writing docs for people to ignore
         +grip
-        +tree-sitter)
+        +tree-sitter
+        +lsp)
        ;;nim               ; python + lisp at the speed of c
        ;;nix               ; I hereby declare "nix geht mehr!"
        ;;ocaml             ; an objective camel
@@ -218,7 +219,7 @@
        ;;(scheme +guile)   ; a fully conniving family of lisps
        sh                  ; she sells {ba,z,fi}sh shells on the C xor
        ;;sml
-       solidity            ; do you need a blockchain? No.
+       ;; solidity         ; replaced by custom +solidity.el (treesit + LSP)
        ;;swift             ; who asked for emoji variables?
        ;;terra             ; Earth and Moon in alignment for performance.
        ;;web               ; the tubes

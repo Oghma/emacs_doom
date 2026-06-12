@@ -2,8 +2,8 @@
 
 (after! corfu
   (setq corfu-auto t
-        corfu-auto-delay 0
-        corfu-auto-prefix 1))
+        corfu-auto-delay 0.15
+        corfu-auto-prefix 2))
 
 ;; Consult-dir for better directory navigation
 (use-package! consult-dir

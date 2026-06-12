@@ -1,10 +1,10 @@
 ;;; +ui.el -*- lexical-binding: t; -*-
 
-(defvar my/confirm-kill-emacs-behavior #'yes-or-no-p
-  "Behavior for `confirm-kill-emacs'.
-Set to nil to disable confirmations.")
+(setq doom-font (font-spec :family "JetBrains Mono" :size 14)
+      doom-variable-pitch-font (font-spec :family "JetBrains Mono" :size 14)
+      doom-big-font (font-spec :family "JetBrains Mono" :size 20))
 
-(setq confirm-kill-emacs my/confirm-kill-emacs-behavior)
+(setq confirm-kill-emacs #'yes-or-no-p)
 
 (when (featurep :system 'macos)
   (add-to-list 'default-frame-alist '(ns-transparent-titlebar . t))
@@ -23,3 +23,44 @@ Set to nil to disable confirmations.")
 (if (display-graphic-p)
     (setq doom-theme 'doom-one)
   (setq doom-theme 'doom-gruvbox))
+
+(use-package! ultra-scroll
+  :init
+  (setq scroll-conservatively 3
+        scroll-margin 0)
+  :config
+  (ultra-scroll-mode 1))
+
+;; Centralize backup and autosave files
+(setq make-backup-files t
+      backup-directory-alist `(("." . ,(expand-file-name "backups" doom-cache-dir)))
+      auto-save-file-name-transforms `((".*" ,(expand-file-name "autosave/" doom-cache-dir) t))
+      delete-old-versions t
+      kept-new-versions 6
+      kept-old-versions 2
+      version-control t)
+
+;; Recentf exclusions
+(after! recentf
+  (add-to-list 'recentf-exclude (expand-file-name "straight" doom-local-dir))
+  (add-to-list 'recentf-exclude "^/ssh:")
+  (add-to-list 'recentf-exclude "\\.org_archive$")
+  (setq recentf-max-saved-items 200))
+
+;; Spell-check language
+(after! ispell
+  (setq ispell-dictionary "en_US"))
+
+(after! smartparens
+  (defun sp-lisp-in-lisp-src-block-p (_id _action _context)
+    "Return non-nil when point is in a Lisp Org src block.
+This override prevents Smartparens from invoking Org parser APIs in
+non-Org buffers."
+    (and (derived-mode-p 'org-mode)
+         (org-in-src-block-p)
+         (let* ((element (org-element-at-point))
+                (lang (org-element-property :language element))
+                (mode (intern (concat
+                               (if (string= lang "elisp") "emacs-lisp" lang)
+                               "-mode"))))
+           (memq mode sp-lisp-modes)))))

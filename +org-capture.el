@@ -1,90 +1,34 @@
 ;;; +org-capture.el -*- lexical-binding: t; -*-
 
-(defun my/org-capture-template (key)
-  "Run `org-capture' with template KEY."
-  (org-capture nil key))
-
-(defun my/org-capture-work-todo ()
-  "Capture a work TODO."
-  (interactive)
-  (my/org-capture-template "wt"))
-
-(defun my/org-capture-work-next ()
-  "Capture a work NEXT action."
-  (interactive)
-  (my/org-capture-template "wn"))
-
-(defun my/org-capture-work-start ()
-  "Capture a work STRT task."
-  (interactive)
-  (my/org-capture-template "ws"))
-
-(defun my/org-capture-work-waiting ()
-  "Capture a work WAITING task."
-  (interactive)
-  (my/org-capture-template "ww"))
-
-(defun my/org-capture-personal-todo ()
-  "Capture a personal TODO."
-  (interactive)
-  (my/org-capture-template "pt"))
-
-(defun my/org-capture-personal-start ()
-  "Capture a personal STRT task."
-  (interactive)
-  (my/org-capture-template "ps"))
-
-(defun my/org-capture-call ()
-  "Capture a call log."
-  (interactive)
-  (my/org-capture-template "C"))
-
-(defun my/org-capture-meeting ()
-  "Capture a meeting."
-  (interactive)
-  (my/org-capture-template "m"))
-
-(defun my/org-capture-journal ()
-  "Capture a journal entry."
-  (interactive)
-  (my/org-capture-template "j"))
-
-(defun my/org-capture-daily-standup ()
-  "Capture a daily standup entry."
-  (interactive)
-  (my/org-capture-template "D"))
-
-(defun my/org-capture-note ()
-  "Capture a note."
-  (interactive)
-  (my/org-capture-template "N"))
-
 (after! org
   (setq org-capture-templates
         `(;; Work templates
           ("w" "Work")
           ("wt" "Work TODO" entry
-           (function (lambda () (my/goto-work-project-section "Inbox")))
-           "*** TODO %? %^G
+           (function (lambda () (my/goto-work-todo-section "Inbox")))
+           "** TODO %? %^G
 :PROPERTIES:
+:ProjectID: %(or my/selected-project-id \"\")
 :EFFORT: %^{Effort|}
 :END:"
            :empty-lines 1
            :jump-to-captured t)
 
           ("wn" "Work Next Action" entry
-           (function (lambda () (my/goto-work-project-section "Inbox")))
-           "*** NEXT %? %^G
+           (function (lambda () (my/goto-work-todo-section "Inbox")))
+           "** NEXT %? %^G
 :PROPERTIES:
+:ProjectID: %(or my/selected-project-id \"\")
 :EFFORT: %^{Effort|}
 :END:"
            :empty-lines 1
            :jump-to-captured t)
 
           ("ws" "Work Start Task" entry
-           (function (lambda () (my/goto-work-project-section "In Progress")))
-           "*** STRT %? %^G
+           (function (lambda () (my/goto-work-todo-section "Starting")))
+           "** STRT %? %^G
 :PROPERTIES:
+:ProjectID: %(or my/selected-project-id \"\")
 :EFFORT: %^{Effort|}
 :END:"
            :empty-lines 1
@@ -92,9 +36,10 @@
            :jump-to-captured t)
 
           ("ww" "Work Waiting" entry
-           (function (lambda () (my/goto-work-project-section "Waiting")))
-           "*** WAITING %? %^G
+           (function (lambda () (my/goto-work-todo-section "Inbox")))
+           "** WAITING %? %^G
 :PROPERTIES:
+:ProjectID: %(or my/selected-project-id \"\")
 :EFFORT: %^{Effort|}
 :END:
 Waiting for: %^{Waiting for}"
@@ -104,18 +49,20 @@ Waiting for: %^{Waiting for}"
           ;; Personal templates
           ("p" "Personal")
           ("pt" "Personal TODO" entry
-           (function (lambda () (my/goto-personal-project-section "Inbox")))
-           "*** TODO %? %^G
+           (function (lambda () (my/goto-personal-todo-section "Inbox")))
+           "** TODO %? %^G
 :PROPERTIES:
+:ProjectID: %(or my/selected-project-id \"\")
 :EFFORT: %^{Effort|}
 :END:"
            :empty-lines 1
            :jump-to-captured t)
 
           ("ps" "Personal Start Task" entry
-           (function (lambda () (my/goto-personal-project-section "In Progress")))
-           "*** STRT %? %^G
+           (function (lambda () (my/goto-personal-todo-section "Starting")))
+           "** STRT %? %^G
 :PROPERTIES:
+:ProjectID: %(or my/selected-project-id \"\")
 :EFFORT: %^{Effort|}
 :END:"
            :empty-lines 1
@@ -158,8 +105,7 @@ Waiting for: %^{Waiting for}"
 :PROPERTIES:
 :ProjectID: %(my/prompt-project-id)
 :END:
-%U
-%?"
+%U"
            :empty-lines 1)
 
           ("D" "Daily Standup" entry
@@ -189,6 +135,5 @@ Waiting for: %^{Waiting for}"
 :PROPERTIES:
 :ProjectID: %(my/prompt-project-id)
 :END:
-%U
-%?"
+%U"
            :empty-lines 1))))

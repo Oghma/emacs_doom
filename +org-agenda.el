@@ -1,35 +1,5 @@
 ;;; +org-agenda.el -*- lexical-binding: t; -*-
 
-(defun my/org-agenda-daily-focus ()
-  "Open the Daily Focus agenda."
-  (interactive)
-  (org-agenda nil "d"))
-
-(defun my/org-agenda-weekly-planning ()
-  "Open the Weekly Planning agenda."
-  (interactive)
-  (org-agenda nil "w"))
-
-(defun my/org-agenda-project-dashboard ()
-  "Open the Project Dashboard agenda."
-  (interactive)
-  (org-agenda nil "p"))
-
-(defun my/org-agenda-review-queue ()
-  "Open the Review Queue agenda."
-  (interactive)
-  (org-agenda nil "r"))
-
-(defun my/org-agenda-stellar-projects ()
-  "Open the Stellar Projects agenda."
-  (interactive)
-  (org-agenda nil "s"))
-
-(defun my/org-agenda-research-work ()
-  "Open the Research Work agenda."
-  (interactive)
-  (org-agenda nil "z"))
-
 (after! org
   (setq org-agenda-block-separator ""
         org-agenda-compact-blocks t
@@ -78,7 +48,7 @@
                   ((org-agenda-overriding-header "Due This Week")))))
 
           ("p" "Project Dashboard"
-           ((tags "ProjectID" ((org-agenda-overriding-header "Active Projects")))
+           ((tags-todo "ProjectID" ((org-agenda-overriding-header "Active Projects")))
             (todo "STRT" ((org-agenda-overriding-header "In Progress")))
             (todo "WAITING" ((org-agenda-overriding-header "Waiting/Blocked")))))
 

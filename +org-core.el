@@ -1,7 +1,5 @@
 ;;; +org-core.el -*- lexical-binding: t; -*-
 
-(load! "autoload/billing")
-
 (after! org
   (setq org-directory "~/Documents/Org/Agenda/")
   (unless (file-directory-p org-directory)
@@ -40,7 +38,9 @@
         org-clock-persist-query-resume nil
         org-clock-out-remove-zero-time-clocks t
         org-clock-report-include-clocking-task t)
-  (org-clock-persistence-insinuate))
+  (condition-case err
+      (org-clock-persistence-insinuate)
+    (error (message "[doom] org-clock persistence failed: %s" (error-message-string err)))))
 
 (setq holiday-general-holidays
       '((holiday-fixed 1 1 "Capodanno")
@@ -70,28 +70,8 @@
 
 (after! org-modern
   (setq org-modern-star ["•" "◦" "▪" "▫" "▸" "▹" "▾" "▿"]
-        org-modern-todo nil
-        org-modern-tag nil
+        org-modern-todo t
+        org-modern-tag t
         org-modern-priority nil
         org-modern-checkbox nil))
 
-(use-package! ultra-scroll
-  :init
-  (setq scroll-conservatively 3
-        scroll-margin 0)
-  :config
-  (ultra-scroll-mode 1))
-
-(after! smartparens
-  (defun sp-lisp-in-lisp-src-block-p (_id _action _context)
-    "Return non-nil when point is in a Lisp Org src block.
-This override prevents Smartparens from invoking Org parser APIs in
-non-Org buffers."
-    (and (derived-mode-p 'org-mode)
-         (org-in-src-block-p)
-         (let* ((element (org-element-at-point))
-                (lang (org-element-property :language element))
-                (mode (intern (concat
-                               (if (string= lang "elisp") "emacs-lisp" lang)
-                               "-mode"))))
-           (memq mode sp-lisp-modes)))))
