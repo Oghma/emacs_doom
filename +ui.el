@@ -1,14 +1,6 @@
 ;;; +ui.el -*- lexical-binding: t; -*-
 
-(setq doom-font (font-spec :family "JetBrains Mono" :size 14)
-      doom-variable-pitch-font (font-spec :family "JetBrains Mono" :size 14)
-      doom-big-font (font-spec :family "JetBrains Mono" :size 20))
-
 (setq confirm-kill-emacs #'yes-or-no-p)
-
-(when (featurep :system 'macos)
-  (add-to-list 'default-frame-alist '(ns-transparent-titlebar . t))
-  (add-to-list 'default-frame-alist '(ns-appearance . dark)))
 
 (setq display-line-numbers-type t)
 
@@ -21,23 +13,36 @@
 ;; Switch to 'doom-nano-light for the light variant.
 (setq doom-theme 'doom-nano-dark)
 
-(setq doom-font (font-spec :family "Roboto Mono" :size 14)
-      doom-variable-pitch-font (font-spec :family "Roboto Slab" :size 14))
+;; Roboto Mono/Slab are the canonical N Λ N O fonts (brew install --cask
+;; font-roboto-mono font-roboto-slab). Fall back to JetBrains Mono: a missing
+;; `doom-font' signals `doom-font-error' during `after-init-hook', which aborts
+;; theme loading and every `doom-first-*-hook' (no vertico, no corfu, ...).
+;; NOTE `find-font' misses these variable-weight fonts on the emacs-mac port;
+;; `font-family-list' sees them.
+(let ((mono (if (member "Roboto Mono" (font-family-list))
+                "Roboto Mono" "JetBrains Mono"))
+      (serif (if (member "Roboto Slab" (font-family-list))
+                 "Roboto Slab" "JetBrains Mono")))
+  (setq doom-font (font-spec :family mono :size 14)
+        doom-variable-pitch-font (font-spec :family serif :size 14)
+        doom-big-font (font-spec :family mono :size 20)))
 
 ;; Nano-style frame padding
 (add-to-list 'default-frame-alist '(internal-border-width . 24))
 
 (use-package! doom-nano-modeline
   :config
+  ;; The modeline assumes evil and reads `evil-state' unguarded; evil is
+  ;; disabled in init.el, so render with the evil-state segment hidden.
+  (defadvice! +doom-nano-modeline-hide-evil-a (args)
+    "Force the HIDE-EVIL-MODE argument of `doom-nano-modeline--render' to t."
+    :filter-args #'doom-nano-modeline--render
+    (list (nth 0 args) (nth 1 args) t))
   (doom-nano-modeline-mode 1)
   (global-hide-mode-line-mode 1))
 
 (after! lsp-ui
   (setq lsp-ui-sideline-show-diagnostics t))
-
-(if (display-graphic-p)
-    (setq doom-theme 'doom-one)
-  (setq doom-theme 'doom-gruvbox))
 
 (use-package! ultra-scroll
   :init

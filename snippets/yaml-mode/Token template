@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: Token template
+# key: newtt
+# --
+$1:
+  name: $2
+addresses:
+  mainNet: "$3"
+specs:
+  decimals: $4
