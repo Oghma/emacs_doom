@@ -17,6 +17,21 @@
 
 (winner-mode 1)
 
+;; N Λ N O look (https://github.com/ronisbr/doom-nano-themes)
+;; Switch to 'doom-nano-light for the light variant.
+(setq doom-theme 'doom-nano-dark)
+
+(setq doom-font (font-spec :family "Roboto Mono" :size 14)
+      doom-variable-pitch-font (font-spec :family "Roboto Slab" :size 14))
+
+;; Nano-style frame padding
+(add-to-list 'default-frame-alist '(internal-border-width . 24))
+
+(use-package! doom-nano-modeline
+  :config
+  (doom-nano-modeline-mode 1)
+  (global-hide-mode-line-mode 1))
+
 (after! lsp-ui
   (setq lsp-ui-sideline-show-diagnostics t))
 
